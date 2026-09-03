@@ -839,23 +839,25 @@
   <div class="cfc-form reveal">
     <div class="cfc-ok" id="cfc-ok" role="status">
       <h3>Application received</h3>
-      <p>Got it — check your inbox and confirm your email, then Kevin and Jared will be in touch personally within a couple of days.</p>
+      <p>Got it — Kevin and Jared will be in touch personally within a couple of days.</p>
     </div>
-    <form id="cfc-form" method="post" action="https://app.kit.com/forms/9787481/subscriptions">
+    <form id="cfc-form" name="coach-training-application" method="post" action="/coaching-for-coaches.html" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="coach-training-application">
+      <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
       <div class="cfc-row">
         <div class="cfc-f"><label for="fn">First name <span class="req">*</span></label><input id="fn" name="first_name" type="text" autocomplete="given-name" required></div>
-        <div class="cfc-f"><label for="ln">Last name <span class="req">*</span></label><input id="ln" name="fields[last_name]" type="text" autocomplete="family-name" required></div>
+        <div class="cfc-f"><label for="ln">Last name <span class="req">*</span></label><input id="ln" name="last_name" type="text" autocomplete="family-name" required></div>
       </div>
-      <div class="cfc-f"><label for="em">Email <span class="req">*</span></label><input id="em" name="email_address" type="email" autocomplete="email" required></div>
+      <div class="cfc-f"><label for="em">Email <span class="req">*</span></label><input id="em" name="email" type="email" autocomplete="email" required></div>
       <div class="cfc-f"><label for="cf">What do you coach?</label>
-        <input id="cf" name="fields[coaching_focus]" type="text" placeholder="e.g. live $2/$5 cash, mid-stakes MTTs, mental game">
+        <input id="cf" name="coaching_focus" type="text" placeholder="e.g. live $2/$5 cash, mid-stakes MTTs, mental game">
         <span class="help">Game, stakes, and format — plus who you tend to work with. If you haven't started yet, say what you're planning to coach.</span></div>
       <div class="cfc-row">
         <div class="cfc-f"><label for="yc">Years coaching</label>
-          <select id="yc" name="fields[years_coaching]">
+          <select id="yc" name="years_coaching">
             <option value="">Select…</option><option>Not coaching yet</option><option>Less than a year</option><option>1–2 years</option><option>3–5 years</option><option>More than 5 years</option>
           </select></div>
-        <div class="cfc-f"><label for="tz">Time zone</label><select id="tz" name="fields[time_zone]"></select></div>
+        <div class="cfc-f"><label for="tz">Time zone</label><select id="tz" name="time_zone"></select></div>
       </div>
       <div class="cfc-f"><label>Which days could work for the weekly group call?</label>
         <div class="cfc-chips" id="cfc-days">
@@ -867,7 +869,7 @@
           <label><input type="checkbox" value="Sat"><span>Sat</span></label>
           <label><input type="checkbox" value="Sun"><span>Sun</span></label>
         </div>
-        <input type="hidden" name="fields[available_days]" id="cfc-days-val"></div>
+        <input type="hidden" name="available_days" id="cfc-days-val"></div>
       <div class="cfc-f"><label>And roughly what times?</label>
         <div class="cfc-chips" id="cfc-times">
           <label><input type="checkbox" value="Morning"><span>Morning</span></label>
@@ -876,13 +878,13 @@
           <label><input type="checkbox" value="Evening"><span>Evening</span></label>
           <label><input type="checkbox" value="Late night"><span>Late night</span></label>
         </div>
-        <input type="hidden" name="fields[available_times]" id="cfc-times-val">
+        <input type="hidden" name="available_times" id="cfc-times-val">
         <span class="help">In your own time zone. Tick everything that could work — we set the exact slot once we can see all ten schedules.</span></div>
       <div class="cfc-f"><label for="rb">Did someone refer you? <span style="color:var(--muted)">(optional)</span></label>
-        <input id="rb" name="fields[referred_by]" type="text" placeholder="Their name">
+        <input id="rb" name="referred_by" type="text" placeholder="Their name">
         <span class="help">If someone pointed you here, let us know who.</span></div>
       <div class="cfc-f"><label for="an">Anything else <span style="color:var(--muted)">(optional)</span></label>
-        <textarea id="an" name="fields[application_notes]" placeholder="What you're hoping to get out of it, where you feel stuck as a coach, or anything you'd want us to know."></textarea></div>
+        <textarea id="an" name="application_notes" placeholder="What you're hoping to get out of it, where you feel stuck as a coach, or anything you'd want us to know."></textarea></div>
       <div class="cfc-submit">
         <button class="btn btn-primary" type="submit">Apply for a Seat <span class="arrow">&rarr;</span></button>
         <span class="fine">No obligation — applying just starts the conversation.</span>
@@ -946,6 +948,26 @@
   }
   bind('cfc-days','cfc-days-val');
   bind('cfc-times','cfc-times-val');
+
+  var ok=document.getElementById('cfc-ok');
+  var btn=form.querySelector('button[type=submit]');
+  form.addEventListener('submit',function(e){
+    if(!form.checkValidity()) return;
+    e.preventDefault();
+    if(btn){ btn.disabled=true; btn.style.opacity='0.6'; }
+    fetch(form.getAttribute('action'),{
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams(new FormData(form)).toString()
+    }).then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      form.style.display='none';
+      if(ok) ok.classList.add('show');
+    }).catch(function(){
+      if(btn){ btn.disabled=false; btn.style.opacity=''; }
+      alert("Something went wrong sending your application. Please email us directly and we'll sort it out.");
+    });
+  });
 })();
 </script>
 <script>
