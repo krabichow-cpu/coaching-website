@@ -455,7 +455,9 @@
     :root{--sec-pad:30px;--head-gap:24px;}
     .wrap{padding:0 20px;}
     .coach-card{padding:26px;}
-    .tslide{flex-basis:88%;}
+    .tcar{gap:14px;padding-left:9%;padding-right:9%;scroll-padding-inline:9%;}
+    .tslide{flex-basis:100%;scroll-snap-align:center;}
+    .tslide .more{align-self:center;}
   }
   /* Mobile: centered text & tidy spacing */
   @media (max-width:880px){
@@ -568,7 +570,7 @@
       <span class="more">Read full →</span>
     </div>
     <div class="tslide reveal" role="button" tabindex="0">
-      <div class="top"><img src="assets/img/index-3.png" alt="Mario Mosbock"><div><div class="nm">Mario Mosbock</div><div class="ti">2-time Triton Poker Champion</div></div></div>
+      <div class="top"><img src="assets/img/index-3.png" alt="Mario Mosbock"><div><div class="nm">Mario Mosbock</div><div class="ti">4-Time Triton Poker Champion</div></div></div>
       <p class="q">"Kevin was one of the players I looked up to when I first started out - I used to watch his HU coachings on Run It Once and tried to apply everything he was teaching. Fast forward five years and we were working together. His knowledge, especially in heads-up poker, is on another level. He's one of the sharpest minds in the game, and a lot of my success in HU spots comes directly from things I learned from him."</p>
       <span class="more">Read full →</span>
     </div>
@@ -588,7 +590,7 @@
       <span class="more">Read full →</span>
     </div>
     <div class="tslide reveal" role="button" tabindex="0">
-      <div class="top"><img src="assets/img/index-4.png" alt="Ark Onikoul"><div><div class="nm">Ark Onikoul</div><div class="ti">2021 WSOP Main Event 12th Place ($470k)</div></div></div>
+      <div class="top"><img src="assets/img/index-4.png" alt="Ark Onikoul"><div><div class="nm">Ark Onikoul</div><div class="ti">2026 CoinMasters Champion</div></div></div>
       <p class="q">"Since I started working with Kevin, my technical understanding of the game, my results, and my level of confidence have all increased tremendously. Kevin is both a strong player and a great teacher, which in my experience, is a rare combination. I strongly believe that Kevin cares about his students and is invested in their success."</p>
       <span class="more">Read full →</span>
     </div>
@@ -662,7 +664,7 @@ els.forEach(function(e){io.observe(e);});})();
   document.querySelectorAll('.tcar-btn').forEach(function(b){
     b.addEventListener('click',function(){
       var card=car.querySelector('.tslide'); if(!card)return;
-      var step=card.getBoundingClientRect().width+20;
+      var step=card.getBoundingClientRect().width+(parseFloat(getComputedStyle(car).columnGap)||20);
       car.scrollBy({left:step*parseInt(b.dataset.dir,10),behavior:'smooth'});
     });
   });
